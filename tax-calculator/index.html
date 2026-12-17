@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'"><title>个税与增值税测算器 · 2026 年度</title>
+<style>
+:root{--ink:#1e2542;--sub:#5b667d;--line:#e2e6ef;--accent:#5443b8;--light:#efedff;--mint:#acead2;--paper:#f5f6fb;--teal:#096950;--red:#ae402c}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:14px/1.65 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+button,input,select{font:inherit;color:inherit}button,select,summary{cursor:pointer}button{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:600;background:white;border:1px solid #d8dcea;border-radius:9px;padding:7px 13px;white-space:nowrap}button:hover{background:var(--light);color:var(--accent)}button:disabled{opacity:.5;cursor:default}button.solid{background:var(--accent);color:white;border-color:var(--accent)}button.solid:hover{background:#3e3094}button.link{background:transparent;border:0;color:var(--accent);padding:5px 6px}button.danger{color:var(--red)}button.link:hover{background:#f0eefb}button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #9f92f5;outline-offset:2px}h1,h2,h3,p{margin:0}h1{font-size:26px;letter-spacing:-.6px}h2{font-size:19px}h3{font-size:15px}a{color:var(--accent);text-underline-offset:3px}small,.small{font-size:12px;color:var(--sub)}p{color:var(--sub)}svg{vertical-align:middle;flex-shrink:0}.row,header,.brand,.bar,nav,.tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.row,header,.bar{justify-content:space-between}.tools{gap:8px}.wrap{max-width:1350px;margin:auto;padding:0 34px}header{padding:26px 0 23px}.brand span{color:var(--accent);font-size:13px;font-weight:600;padding:3px 10px;background:#e9e7fc;border-radius:6px}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(325px,30%);gap:24px;align-items:start}
+.editor,.receipt,.foot{background:white;border:1px solid var(--line);border-radius:18px}.editor{min-width:0;overflow:hidden}
+nav{padding:0 24px;border-bottom:1px solid var(--line);gap:24px}nav button{color:var(--sub);font-size:15px;padding:17px 0;border:none;border-bottom:3px solid transparent;border-radius:0;background:transparent}nav button[aria-pressed=true]{color:var(--accent);border-color:var(--accent)}nav button:hover{background:transparent}
+.panel{padding:21px 24px 24px}.panel>p{font-size:13px;margin-top:6px}.bar{margin:19px 0 13px;gap:9px}.bar label{display:inline-flex;align-items:center;gap:8px;font-size:13px}.bar select{padding:5px 9px}.slot{padding-top:18px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.fields label{color:var(--sub);font-size:13px}.fields input,.fields select{display:block;width:100%;margin-top:5px;font-size:15px;color:var(--ink)}
+input,select{padding:8px 10px;border:1px solid #d7deea;background:white;border-radius:7px;min-width:0}input[type=number]{appearance:textfield;text-align:right}input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none}input::placeholder{color:#8892a6}input:focus,select:focus{outline:2px solid #bab2fd;border-color:var(--accent);background:white}input:invalid,.bad{border-color:#c74725!important;background:#fff2ee!important}input:disabled{border-color:transparent;background:#f4f5f9}
+.scroll{overflow:auto;margin:0 -24px;scrollbar-width:thin}table{width:100%;border-spacing:0;border-collapse:separate;text-align:right;font-size:13px;white-space:nowrap}td,th{padding:6px 6px;border-bottom:1px solid #edf0f6}th{color:var(--sub);font-size:12px;background:#f5f6fc;font-weight:500;height:40px}td:first-child,th:first-child{padding-left:21px;text-align:left;position:sticky;left:0;background:white;z-index:1}th:first-child{background:#f5f6fc}td:last-child,th:last-child{padding-right:22px}td input{font-size:14px;width:100%;min-width:82px;border:1px solid #e0e5ef;background:#fbfcff;padding:6px 7px;height:34px}td.out{min-width:87px;font-weight:600}td.actual{color:var(--teal)}tr:hover td{background:#f7f8fe}tfoot td,tfoot td:first-child{font-weight:650;background:#f2f2fb;padding-top:11px;padding-bottom:11px}.note{margin-top:14px;color:var(--sub);font-size:12px}.tip{background:#f3f2fd;border-radius:9px;padding:11px 14px;margin-top:14px;font-size:13px;color:#47417d}.switches{display:flex;gap:6px;flex-wrap:wrap;margin:15px 0}.switches button{font-size:13px;max-width:100%;overflow-wrap:anywhere;white-space:normal}.switches .on{background:var(--light);border-color:#b4abe9;color:var(--accent)}.big{font-size:17px;font-weight:600}.receipt{position:sticky;top:14px;box-shadow:0 8px 22px #20224608;border:none;isolation:isolate}.receipt:after{content:'';position:absolute;bottom:-8px;left:12px;right:12px;height:11px;background:linear-gradient(-45deg,transparent 49%,white 51%) 0 0/18px 18px,linear-gradient(45deg,transparent 49%,white 51%) 0 0/18px 18px}
+.face{background:#292453;color:white;padding:21px 23px;border-radius:17px 17px 0 0;overflow:hidden;position:relative}.face svg{position:absolute;right:-28px;top:-25px;opacity:.4}.face>*:not(svg){position:relative}.face h2{font-size:14px;font-weight:500;color:#dcdaf7}.face strong{display:block;line-height:1.3;margin:6px 0;font-size:clamp(25px,2.5vw,36px);letter-spacing:-.7px;overflow-wrap:anywhere;color:var(--mint)}.face.topay strong{color:#ffd5a0}.face p{font-size:12px;color:#dedaf6}.sum{padding:16px 22px 20px}.line{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:5px 0;font-size:13px;color:var(--sub)}.line b{color:var(--ink);text-align:right;overflow-wrap:anywhere;font-size:14px;font-weight:600}.total{border-top:1px dashed #cdd2df;margin-top:10px;padding-top:12px}.line.total,.line.total b{font-size:15px;font-weight:650;color:var(--ink)}.sum .tip{margin:10px 0}.rule{border-top:1px solid var(--line);margin-top:15px;padding-top:13px}summary{font-weight:600;color:var(--accent);font-size:13px}details p{font-size:13px;margin-top:8px}.sum details[open]{max-height:38vh;overflow:auto}.foot{margin:30px 0 10px;padding:16px 22px}.foot summary{font-size:14px;color:var(--ink)}.foot h3{margin:18px 0 4px}footer{padding:7px 0 30px;font-size:12px;color:var(--sub)}.warning{color:#9f351d;background:#fff2e5;padding:10px 14px;margin-bottom:12px;border-radius:8px}.demo{background:#efebff;color:var(--accent);padding:12px 16px;margin-bottom:12px;border-radius:10px}dialog{padding:24px;color:var(--ink);border-radius:17px;border:1px solid var(--line);width:min(510px,94vw);max-height:90dvh}dialog::backdrop{background:#1e254260}dialog p{margin:7px 0 18px}dialog .tools{margin-top:20px;justify-content:end}dialog .fields{margin-top:12px}#saved{font-size:12px;color:var(--sub)}[hidden]{display:none!important}.mini{display:none}.onlyprint{display:none}.inline{display:flex;align-items:center;gap:7px;margin:12px 0}input[type=checkbox]{accent-color:var(--accent);width:16px;height:16px}
+@media(max-width:1150px){.wrap{padding:0 18px}main{gap:16px}.panel{padding:16px}.scroll{margin:0 -16px}nav{gap:19px;padding:0 16px}td:first-child,th:first-child{padding-left:12px}td:last-child,th:last-child{padding-right:12px}td,th{padding:6px 4px}}
+@media(max-width:1020px){main{grid-template-columns:1fr}.receipt{position:static;order:0}.mini{display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:0;background:#292453;color:white;border-radius:10px;padding:10px 14px;margin-bottom:12px;z-index:4;font-size:13px}.mini a{color:white}.mini b{color:var(--mint)}.sum details[open]{max-height:none}.receipt{scroll-margin-top:60px}.wrap{max-width:870px}}
+@media(max-width:620px){.wrap{padding:0 10px}header{padding:15px 0 12px;gap:10px}.brand{gap:9px}h1{font-size:21px}.brand svg{width:32px}.tools{gap:5px}.tools button,button{padding:7px 9px;font-size:12px}nav{justify-content:space-between;gap:4px;padding:0 12px}nav button{font-size:13px;padding:14px 0}.panel{padding:14px 12px}.scroll{margin:0 -12px}.fields{gap:10px}.fields input,.fields select,td input{font-size:16px}.panel h2{font-size:17px}.receipt:after{display:none}.sum{padding:14px 17px}.foot{margin-top:16px}.bar{margin-top:12px}.mini{font-size:12px}td input{min-width:92px}.face strong{font-size:30px}}
+@media print{.noprint,.mini,header .tools,nav,footer,button,#panels,.foot,dialog{display:none!important}.onlyprint{display:block;margin-top:22px}main{display:block}.receipt{position:static;box-shadow:none}.sum details{display:none}.face{background:none;color:black;padding:0 18px}.face *{color:black!important}.face svg{display:none}body{background:white}.wrap{padding:0}table{font-size:11px}td,th{padding:4px} .scroll{overflow:visible;margin:0}.line{padding:2px}.onlyprint .panel{padding:0}}
+.vatbox{background:#f6f6fd;padding:13px 15px;border-radius:11px;margin-top:14px}.vatbox .fields{margin-top:5px}.vatbox .note{margin-top:8px}.vatgrid{margin-top:12px}.daygrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-height:45vh;overflow:auto;padding:4px}.daygrid label{font-size:12px;color:var(--sub)}.daygrid input{width:100%}.vatgrid td input[type=checkbox],td input[type=checkbox]{min-width:16px;width:16px}.vatgrid td:nth-child(4){color:var(--teal);font-size:12px}input[readonly]{background:#efedf9;color:var(--accent)}.vatsum{padding:8px 0;border-top:1px dashed #cad3df;margin-top:8px}.vatsum .line{padding:2px 0}.vatsum span{color:var(--teal)}.sum .line{padding:4px 0}.sum .line.total{padding-top:9px}.sum{padding-top:14px}.sum .line.total{margin-top:7px}.sum .line b{font-size:13px}.receipt{position:static}nav{gap:clamp(8px,1.7vw,24px)}@media(min-width:1021px) and (min-height:940px){.receipt{position:sticky}}@media(max-width:620px){nav{gap:6px;padding:0 8px;justify-content:space-between}nav button{font-size:12px}.vatbox{padding:10px}.vatbox .fields{grid-template-columns:1fr}.brand{gap:6px}.brand h1{font-size:18px}.brand span{font-size:11px;padding:3px 5px}}@media print{.sum .line,.vatsum .line{padding:1px 0}.receipt .line.total,.vatsum{margin:1px 0;padding:2px 0}.sum{padding:4px 12px}.onlyprint{break-inside:avoid}.sum .tip{margin:2px 0;padding:3px}.onlyprint .scroll{margin:0}.onlyprint table{font-size:10px}.onlyprint td,.onlyprint th{min-width:0;padding:3px}.face p{color:black}}</style></head><body><div class="wrap">
+<header><div class="brand"><svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="13" fill="#5443b8"/><path d="M12 9h18v25l-4-3-5 3-5-3-4 3Z" fill="white"/><path fill="none" stroke="#5443b8" stroke-width="2.1" stroke-linecap="round" d="M17 14l4 5 4-5m-8 5h8m-8 4h8m-4-4v8"/></svg><h1>个税与增值税测算器</h1><span>2026 年度</span></div>
+<div class="tools"><button id="example">试算示例</button><button id="print"><svg width="16" height="16" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M5 7V2h10v5M5 14H2V7h16v7h-3M5 11h10v7H5z"/></svg>打印汇总</button><button class="link" id="reset">清空数据</button></div></header><p class="noprint" style="margin:-3px 0 14px;font-size:13px">填写的金额只保存在当前浏览器。使用公共设备时，请在离开前点击「清空数据」。</p>
+<div class="demo row" id="sample" hidden>正在查看示例，修改不会影响你的数据。<button id="exit">返回我的测算</button></div>
+<div id="alert" class="warning" role="alert" hidden></div>
+<div class="mini"><span id="miniResult"></span><a href="#receipt">看汇算明细</a></div>
+<main>
+<div class="editor" id="panels"><nav aria-label="测算内容"><button data-tab="0">主职工资</button><button data-tab="1">兼职收入</button><button data-tab="4">增值税</button><button data-tab="2">年度扣除</button><button data-tab="3">每月到手</button></nav>
+<div id="editor" class="panel"></div></div>
+<aside class="receipt" id="receipt">
+<div class="face" id="face"><svg width="159" height="159" viewBox="0 0 160 160" fill="none" stroke="#9c8fea" id="stamp" aria-hidden="true"></svg><h2 id="kind">年度补退税差额</h2><strong aria-live="polite" id="balance">¥0.00</strong><p id="why"></p></div>
+<div class="sum"><div class="row"><h3>年度汇算明细</h3><small>人民币元</small></div><div id="ledger"></div><div id="advice"></div>
+<details class="rule"><summary>查看计税过程</summary><div id="math"></div></details>
+<div id="gain" class="rule"></div></div>
+</aside></main><div class="onlyprint" id="printable"></div>
+<details class="foot" id="rules"><summary>适用范围、计算规则与税务总局文件</summary>
+<h3>自然人兼职的增值税</h3>
+<p>员工为雇主提供取得工资薪金的服务不征增值税。这里估算境内自然人提供的一般应税劳务，未包含经营主体的一般计税、差额征税和特殊行业。2026 年适用 3% 征收率的符合条件服务默认减按 1%。已放弃减征可选 3%。另有免税依据时选择免税，免税销售额仍纳入本页起征点判断。<a href="https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html">增值税法第六、七、二十三条</a>　<a href="https://fgk.chinatax.gov.cn/zcfgk/c102416/c5247434/content.html">2026 年第 10 号公告</a></p>
+<p>一般按次（日）判断，同日多次按日合计。平台按规定代办增值税申报等特定情形，须以当月全部应税交易销售额合并判断。按次（日）达到 1,000 元或按月达到 100,000 元即全额计税。不同项目未填日期时暂按不同日期估算。个税按平台累计预扣，不能单独作为增值税按月申报的依据。<a href="https://tianjin.chinatax.gov.cn/11200000000/0300/030005/20260310085346743.shtml">按月判断的法定情形</a></p>
+<p>本页假设劳务收款和增值税纳税义务在同月。含税报价按报价 ÷（1 ＋ 征收率）估算判定销售额，未达起征点时将全部报价作为劳务收入估算个税。不含税报价直接按报价判断。应税时用不含增值税的劳务价款估算个税。临界金额、跨月交易、同日其他交易以及放弃免税等情况请核对发票和申报结果，优先填写实际增值税。<a href="https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html">增值税法实施条例</a></p>
+<p>自 2026 年 11 月 1 日起，符合规定的部分服务涉及境内单位代扣增值税。扣缴单位按其与自然人当次（日）的销售额判断代扣义务。这里估算个人税负，不推定每家单位的代扣额。代开时已缴、单位已扣或平台代缴的增值税只填一次。城建税及教育费附加等合计按实填，只影响到手金额。<a href="https://fgk.chinatax.gov.cn/zcfgk/c102416/c5252181/content.html">2026 年第 28 号公告</a></p>
+<h3>先确认兼职的收入性质</h3>
+<p>适用于中国居民个人的境内工资薪金和劳务报酬。受雇取得的报酬填工资薪金，独立接单通常填普通劳务。请按实际业务关系及申报记录选择。经营所得、稿酬、特许权使用费、单独计税的年终奖及境外所得不在本页测算范围内。<a href="https://www.chinatax.gov.cn/chinatax/n810219/n810744/n3752930/n3752974/c3963364/content.html">个人所得税法实施条例第六条、第十四条</a></p>
+<h3>工资按单位累计预扣</h3>
+<p>每个单位从本年任职起始月起连续计算，每月减除 5,000 元，再减累计专项扣除、专项附加扣除等。累计税额扣除以前月份已预扣额后，负数当月暂不退。预扣涉及首次就业、特殊减除费用、在校生实习等情况时，请填实际预扣，实习劳务按劳务报酬并入年度。<a href="https://fgk.chinatax.gov.cn/zcfgk/c100012/c5194838/content.html">2018 年第 61 号公告</a>　<a href="https://www.chinatax.gov.cn/chinatax/n810356/n3255681/c5155253/content.html">全日制实习生预扣说明</a></p>
+<h3>普通劳务按次或按月</h3>
+<p>一次性收入以取得该项收入为一次，同一项目连续性收入按一个月内取得的合计数计一次。每次不超过 4,000 元减 800 元，超过 4,000 元减 20%。余额不超过 2 万元预扣 20%，超过 2 万至 5 万元按 30% 减 2,000 元，超过 5 万元按 40% 减 7,000 元。<a href="https://www.chinatax.gov.cn/chinatax/n810356/n3255681/c5140505/content.html">同一项目的判断</a>　<a href="https://fgk.chinatax.gov.cn/zcfgk/c100015/c5200946/content.html">预扣率表</a></p>
+<h3>平台劳务按连续月份累计</h3>
+<p>仅限符合规定、由平台按累计法申报的劳务。每个平台单独按连续取得收入的月份累计，收入减 20% 费用后，再按连续月数每月减 5,000 元。中间一个月无收入，下次从头累计。请核实平台实际申报方式。<a href="https://guangdong.chinatax.gov.cn/gdsw/zjfg/2025-06/30/content_e9886949697044c9b06deabf18c0fd1e.shtml">2025 年第 16 号公告</a>　<a href="https://liaoning.chinatax.gov.cn/art/2025/6/26/art_1190_150376.html">官方算例</a></p>
+<h3>年度合并计算</h3>
+<p>劳务报酬按税前收入的 80% 与工资合并，全年只减一次 60,000 元基本费用。专项扣除等按实际允许扣除的金额填写，捐赠填限额内准予扣除的部分。按 3% 至 45% 的七级超额累进税率计税。未填月份按零处理，结果以个税 App 完整申报数据为准。<a href="https://www.chinatax.gov.cn/n810219/n810744/n3752930/n3752974/c3970366/content.html">个人所得税法</a>　<a href="https://fgk.chinatax.gov.cn/zcfgk/c100011/c5238560/content.html">汇算清缴管理办法</a></p>
+<p>2024 至 2027 年度，综合所得年收入不超过 12 万元且需补税，或补税不超过 400 元，符合条件可免办汇算。扣缴义务人未依法预扣预缴等情形除外。网页展示原始差额，不自动免除补税。<a href="https://fgk.chinatax.gov.cn/zcfgk/c102416/c5211536/content.html">2023 年第 32 号公告</a></p></details>
+<footer class="row"><span id="saved"></span><span>中国居民个人适用　政策核对至 2026 年 12 月 17 日</span></footer></div>
+<dialog id="dlg"><form id="form"><h2 id="dlgTitle"></h2><p id="dlgText"></p><div id="dlgContent"></div><div class="tools"><button type="button" id="cancel">取消</button><button class="solid" id="ok">确定</button></div></form></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),arr=n=>Array.from({length:n},(_,i)=>i),months=arr(12),money=n=>(n/100).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2}),yuan=n=>'¥'+money(n),abs=Math.abs,round=Math.round;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cents=v=>round(Number(v||0)*100), num=n=>Math.max(0,n),key='cn.tax.2026.personal.v3',old='personalIncomeCalc2026';
+const bands=[[36000,3,0],[144000,10,2520],[300000,20,16920],[420000,25,31920],[660000,30,52920],[960000,35,85920],[Infinity,45,181920]];
+function bracket(b){return bands.find(([max])=>b<=max*100)}
+function tax(b){let [,r,q]=bracket(b);return num(round(b*r/100)-q*100)}
+function labor(g){let b=num(g<=400000?g-80000:round(g*80/100));return b<=2000000?round(b*20/100):b<=5000000?round(b*30/100)-200000:round(b*40/100)-700000}
+const types={normal:'普通劳务报酬',wage:'工资薪金',platform:'平台累计劳务'};
+const help={normal:'独立接单选此项。一次性劳务每次单建一项。同一项目连续收款时，同月多笔合计填一格。',wage:'因任职或受雇取得的兼职工资，每个单位建一项。同一单位的工资合并填写，同一笔扣除只填一次。',platform:'仅在平台确实按累计法申报时选择。同一平台每月收入合并填写，断月后重新累计。'};
+const labels=['税前收入','免税收入','三险一金','专项附加扣除','其他扣除','实际个税'];
+const rows=()=>months.map(()=>Array(6).fill('')),job=(type='normal',name='')=>({type,name,start:1,rows:rows(),vat:vatDefaults()}),blank=()=>({jobs:[job('wage','主职工资'),job()],extras:['','','','']});
+let data=blank(),tab=0,si=1,more=false,demo=null,legacy='',stored=true;
+const empty=x=>x===''||x==null;
+function load(){
+try{
+let v=localStorage.getItem(key);if(v){data=JSON.parse(v);return}
+let d=JSON.parse(localStorage.getItem(old)||'null');if(!d||Number(d.year)!==2026)return;
+data.jobs[0].start=+d.start||1;data.extras[1]=d.other||'';
+d.wages?.slice(0,12).forEach((r,i)=>r.slice(0,5).forEach((x,k)=>data.jobs[0].rows[i][k]=+x?x:''));
+let missing=false;
+for(let item of d.labor||[]){if(!(+item.gross))continue;
+let m=Number(item.month)||Number(String(item.date||'').slice(5,7));let j=job('normal','原记录 '+(item.date||data.jobs.length));
+if(!(m>=1&&m<=12)){missing=true;m=1;j.name+='（请确认月份）'}
+j.vat.price='net';j.vat.migrated=true;j.rows[m-1][0]=item.gross;if(!data.jobs[1].rows.some(r=>+r[0]))data.jobs[1]=j;else data.jobs.push(j)}
+legacy='已读取旧版 2026 年记录，请核对同月连续劳务，年度基本费用按 6 万元计算。'+(missing?'旧版未填月份的劳务暂列在 1 月，请改到实际月份。':'');
+}catch{stored=false}}
+function save(){if(demo)return;try{localStorage.setItem(key,JSON.stringify(data));stored=true}catch{stored=false}
+$('saved').textContent=stored?'数据仅保存在当前浏览器，清理浏览器数据后可能丢失。':'当前浏览器无法保存，请在关闭前打印留存。'}
+function nameOf(j,i){return j.name.trim()||(i?'兼职 '+i:'主职工资')}
+function initVat(){
+ data.period??=months.map(()=>({month:false,extra:''}));
+ for(let j of data.jobs){
+  if(!j.vat){j.vat=vatDefaults();if(j.type!=='wage'&&j.rows.some(r=>+r[0])){j.vat.price='net';j.vat.migrated=true}}
+ }
+}
+function vatDefaults(){return {price:'gross',rate:1,agent:false,items:months.map(()=>({actual:'',fees:'',days:[]}))}}
+const isAmt=x=>Number.isFinite(+x)&&+x>=0&&+x<=999999999&&Math.abs(+x*100-round(+x*100))<.0001;
+function vatCalc(errors){
+ let matrix=data.jobs.map(()=>[]),annual=0,surcharges=0,turnover=0,assumed=0,uncertain=0;
+ let summary=months.map(m=>{
+  let cfg=data.period[m],monthly=cfg.month||data.jobs.some(j=>j.type==='platform'&&j.vat.agent&&+j.rows[m][0]>0);
+  let extra=monthly?cents(cfg.extra):0;
+  if(monthly&&!isAmt(cfg.extra))errors.push((m+1)+' 月的其他销售额无效。');
+  let groups=new Map(),records=[];
+  data.jobs.forEach((j,i)=>{
+   if(j.type==='wage'){matrix[i][m]={vat:0,fees:0,net:cents(j.rows[m][0]),total:cents(j.rows[m][0])};return}
+   let v=j.vat,a=v.items[m],price=cents(j.rows[m][0]),gross=v.price==='gross',actual=!empty(a.actual),rate=+v.rate,fees=cents(a.fees);
+   let label=nameOf(j,i)+' '+(m+1)+' 月';
+   if(!isAmt(a.actual)||!isAmt(a.fees))errors.push(label+'的增值税或附加税费有误。');
+   if((!price&&(fees||cents(a.actual)))||cents(a.actual)>price)errors.push(label+'的增值税或附加缺少对应金额，请核对。');
+   let rec=matrix[i][m]={price,gross,actual,fees,rate,vat:0,parts:[],monthly,raw:cents(a.actual),approx:false};
+   records.push(rec);
+   if(!price)return;
+   const days=!monthly&&a.days.length?a.days:[{day:null,value:j.rows[m][0]}];
+   if(days.reduce((s,x)=>s+cents(x.value),0)!==price)errors.push(label+'的按日金额与报价不符，请在增值税页调整。');
+   if(!monthly&&!a.days.length&&!actual&&rate)assumed++;
+   for(let day of days){
+    let id=monthly?'month':day.day?'D'+day.day:'job'+i;
+    let bucket=groups.get(id);
+    if(!bucket){bucket={base:extra,gross:extra,limit:monthly?10000000:100000};groups.set(id,bucket)}
+    let amount=cents(day.value),net=gross?round(amount*100/(100+rate)):amount;
+    if(actual&&gross)net=amount-round(rec.raw*amount/price);
+    bucket.base+=net;bucket.gross+=actual?net:amount;
+    rec.parts.push({bucket,amount,net,day:day.day})
+   }
+  });
+  let vat=0,fees=0,net=0;
+  for(let rec of records){
+    let q=rec.parts;
+    for(let part of q){
+     let g=part.bucket;
+     if(g.base<g.limit&&g.gross>=g.limit&&!rec.actual&&rec.rate){rec.approx=true;uncertain++}
+     part.hit=g.base>=g.limit;
+     if(part.hit&&rec.rate)rec.vat+=rec.gross?part.amount-part.net:round(part.net*rec.rate/100)
+    }
+    rec.est=rec.vat;
+    if(rec.actual)rec.vat=rec.raw;
+    rec.net=rec.gross?rec.price-rec.vat:rec.price;rec.total=rec.net+rec.vat;
+    rec.reason=!rec.price?'—':rec.actual?'按实填':!rec.rate?'免税':rec.approx?'临界待核':!q.some(p=>p.hit)?'未达起征点':q.every(p=>p.hit)?rec.rate+'%':'部分计征';
+    vat+=rec.vat;fees+=rec.fees;net+=rec.net;
+  }
+  annual+=vat;surcharges+=fees;turnover+=net;
+  return {monthly,vat,fees,net,extra,base:groups.get('month')?.base??extra};
+ });
+ return {matrix,annual,surcharges,turnover,summary,assumed,uncertain}
+}
+function vatOptions(j){
+ const v=j.vat;
+ return '<div class="vatbox"><div class="row"><h3>增值税设置</h3>'+(tab===4?'<button class="link" data-tab="1">查看个税与到手</button>':'<button class="link" data-tab="4">按日拆分及填税额</button>')+'</div><div class="fields"><label>本项目报价<select id="price">'+opt('gross','含增值税（价税合计）',v.price==='gross')+opt('net','不含增值税（另加税款）',v.price==='net')+'</select></label><label>达到起征点后<select id="vrate">'+opt(1,'1%（适用减征）',+v.rate===1)+opt(3,'3%（未享受减征）',+v.rate===3)+opt(0,'本项另有免税依据',+v.rate===0)+'</select></label></div>'+
+ (j.type==='platform'?'<label class="inline"><input type="checkbox" id="agent" '+(v.agent?'checked':'')+'>该平台已按规定代办增值税申报</label>':'')+
+ '<p class="note">'+(v.migrated?'旧版金额暂按不含增值税处理，请核对。':'')+(v.price==='gross'?'增值税从报价中拆出。':'增值税由付款方另付，不再从报价里扣。')+' '+(tab===4?'':'同月有不同日期的业务时，请在增值税页按日拆分。')+'</p></div>'
+}
+function vatPage(){
+ let j=data.jobs[si];
+ let list=data.jobs.map((x,i)=>i?'<button class="'+(i===si?'on':'')+'" data-si="'+i+'">'+esc(nameOf(x,i))+'</button>':'').join('');
+ let out='<div class="row"><h2>兼职增值税</h2><button class="solid" id="add">＋ 添加兼职</button></div><p>受雇工资不征增值税。选中劳务项目后，金额会与兼职收入页同步。</p><div class="switches">'+list+'</div>';
+ if(j.type==='wage')out+='<p class="tip">这项兼职按工资薪金处理，不征收增值税。<button class="link" data-tab="1">查看收入类型</button></p>';
+ else{
+ out+=vatOptions(j)+'<p class="note">按次纳税时，每个项目每月默认一笔独立交易。点「按日」录入日期和金额，同日跨项目自动合并判断。实际增值税留空自动计算，填 0 按零处理。附加税费按实填，留空按 0。</p><div class="scroll vatgrid"><table><thead><tr><th>月份</th><th>'+(j.vat.price==='gross'?'含税报价':'未税报价')+'</th><th>交易日</th><th>适用情况</th><th>实际增值税</th><th>采用税额</th><th>不含税收入</th><th>附加税费</th></tr></thead><tbody>';
+ for(let m of months){let a=j.vat.items[m];out+='<tr><td>'+(m+1)+' 月</td><td>'+number('aria-label="'+(m+1)+'月报价" data-m="'+m+'" data-k="0"'+(a.days.length?' readonly title="点按日按钮修改各日金额"':''),j.rows[m][0])+'</td><td><button type="button" class="link" data-day="'+m+'">'+(a.days.length?a.days.length+' 天':'按日')+'</button></td><td id="how'+m+'"></td><td>'+number('aria-label="'+(m+1)+'月实际增值税" data-vm="'+m+'" data-v="actual"',a.actual,'自动')+'</td><td id="va'+m+'" class="out"></td><td id="base'+m+'" class="out"></td><td>'+number('aria-label="'+(m+1)+'月附加税费" data-vm="'+m+'" data-v="fees"',a.fees)+'</td></tr>'}
+ out+='</tbody><tfoot><tr id="vtotal"></tr></tfoot></table></div>'
+ }
+ return out+'<details class="rule" id="periodBox"><summary>按月起征点及其他应税销售额</summary><p>平台按规定代办且当月有收入时自动按月合并。另有出租不动产等法定情形时，勾选对应月份。请补入未在本页录入的当月其他不含税销售额，仅用于判断起征点，不计入收入或税额。</p><div class="scroll"><table><thead><tr><th>月份</th><th>其他按月情形</th><th>其他销售额</th><th>适用起征点</th><th>判定销售额</th></tr></thead><tbody>'+months.map(m=>'<tr><td>'+(m+1)+' 月</td><td><input type="checkbox" aria-label="'+(m+1)+'月其他按月情形" data-month="'+m+'" '+(data.period[m].month?'checked':'')+'></td><td>'+number('data-ext="'+m+'" aria-label="'+(m+1)+'月其他销售额" id="ext'+m+'"',data.period[m].extra)+'</td><td id="limit'+m+'"></td><td id="all'+m+'"></td></tr>').join('')+'</tbody></table></div></details><p class="tip">按次（日）销售额达到 1,000 元或依法按月合并达到 10 万元时，按全额计税。适用免税或已代扣、已代开缴税的，请核对凭证，避免重复扣款。 <a href="#rules" id="vatRules">计算依据</a></p>'
+}
+function vatRefresh(c,fmt){
+ let v=c.vat,t=[0,0,0,0];
+ for(let m of months){
+ let r=v.matrix[si][m],s=v.summary[m];
+ if($('va'+m)){
+ $('va'+m).textContent=fmt(r.vat);$('base'+m).textContent=fmt(r.net);
+ $('how'+m).textContent=(r.price?(s.monthly?'月 · ':'日 · '):'')+r.reason;
+ $('how'+m).title='自动测算 '+fmt(r.est)+' 元，价税合计 '+fmt(r.total)+' 元';
+ [r.price,r.vat,r.net,r.fees].forEach((x,k)=>t[k]+=x)
+ }
+ $('limit'+m).textContent=s.monthly?'月 100,000':'日 1,000';
+ $('all'+m).textContent=s.monthly?fmt(s.base):'按日分别判断';
+ $('ext'+m).disabled=!s.monthly
+ }
+ if($('vtotal'))$('vtotal').innerHTML='<td>合计</td><td>'+fmt(t[0])+'</td><td colspan="3"></td><td>'+fmt(t[1])+'</td><td>'+fmt(t[2])+'</td><td>'+fmt(t[3])+'</td>'
+}
+function dayDialog(m){
+ let j=data.jobs[si],a=j.vat.items[m],last=new Date(2026,m+1,0).getDate(),values=arr(last).map(i=>a.days.find(d=>d.day===i+1)?.value??'');
+ let inner='<div class="daygrid">'+values.map((x,i)=>'<label>'+(i+1)+' 日'+number('data-date="'+i+'"',x,'—')+'</label>').join('')+'</div><div class="rule row"><span id="sumdays"></span><button type="button" class="link" id="undays">撤销日期拆分</button></div>';
+ modal((m+1)+' 月按日录入','按增值税纳税义务发生日填写'+(j.vat.price==='gross'?'含税':'不含税')+'金额。同日多笔填合计。保存后按日合计将替换本月原金额 '+yuan(cents(j.rows[m][0]))+'。',inner,'保存日期和金额',()=>{
+  let days=readDays();if(!days.length||sum(days)>99999999900){$('sumdays').textContent='请填写有效金额，或撤销拆分。';return false}
+  a.days=days;j.rows[m][0]=(sum(days)/100).toFixed(2)
+ });
+ function readDays(){return [...$('dlgContent').querySelectorAll('[data-date]')].filter(x=>+x.value>0).map(x=>({day:+x.dataset.date+1,value:x.value}))}
+ function sum(days){return days.reduce((s,d)=>s+cents(d.value),0)}
+ let show=()=>$('sumdays').textContent='按日合计 '+yuan(sum(readDays()));
+ $('dlgContent').querySelector('.daygrid').oninput=show;show();
+ $('undays').onclick=()=>{a.days=[];$('dlg').close();render();save()}
+}
+
+function calculate(){
+ initVat();
+let errors=[],tot={gross:0,ex:0,social:0,special:0,other:0,paid:0,normal:0,sideWage:0,main:0,side:0,mainPaid:0,manual:0};
+let vat=vatCalc(errors),byMonth=months.map(()=>[0,0,0,0,0,0,0]),results=[];
+data.jobs.forEach((j,i)=>{
+ let wage=j.type==='wage',plat=j.type==='platform',cg=0,cd=0,cp=0,run=0,totals=[0,0,0,0,0,0,0,0];
+ let rows=j.rows.map((row,m)=>{
+ let [g,e,s,a,o,f]=row.map(cents);if(!wage)e=s=a=o=0;
+ let vr=vat.matrix[i][m],input=g;g=vr.net;
+ let title=nameOf(j,i)+' '+(m+1)+' 月';
+ if(row.some((x,k)=>(wage||k===0||k===5)&&(!Number.isFinite(+x)||+x<0||+x>999999999||Math.abs(+x*100-round(+x*100))>.0001)))errors.push(title+'的金额请填非负数，最多两位小数。');
+ if(wage&&m+1<j.start&&(g||e||s||a||o||f))errors.push(title+'早于任职起始月，请调整起始月或收入。');
+ if(e>g)errors.push(title+'的免税收入超过税前工资。');
+ if(f>g)errors.push(title+'的已扣税额超过收入，请核对。');
+ let base,est;
+ if(wage){
+ cg+=g;cd+=e+s+a+o;base=num(cg-cd-num(m+2-j.start)*500000);est=g?num(tax(base)-cp):0
+ }else if(plat){
+ if(!g){cg=0;cp=0;run=0}else{cg+=g;run++}
+ base=num(round(cg*80/100)-run*500000);est=num(tax(base)-cp)
+ }else{base=num(g<=400000?g-80000:round(g*80/100));est=labor(g)}
+ let actual=!empty(row[5]),paid=actual?f:est;cp+=paid;
+ if(actual)tot.manual++;
+ let values=[input,e,s,a,o,paid,est,g-s-paid-vr.fees];values.forEach((v,k)=>totals[k]+=v);
+ let b=byMonth[m];b[i?1:0]+=vr.total;b[2]+=vr.vat;b[3]+=vr.fees;b[4]+=s;b[5]+=paid;b[6]+=values[7];
+ tot.gross+=g;tot.ex+=e;tot.social+=s;tot.special+=a;tot.other+=o;tot.paid+=paid;
+ if(i){tot.side+=g;if(wage)tot.sideWage+=g-e;else tot.normal+=g}else{tot.main+=g-e;tot.mainPaid+=paid}
+ return {base,est,paid,actual,net:values[7]}
+ });results.push({rows,totals})
+});
+let [add,other,gift,relief]=data.extras.map(cents);
+if(data.extras.some(x=>!Number.isFinite(+x)||+x<0||+x>999999999||Math.abs(+x*100-round(+x*100))>.0001))errors.push('请核对年度扣除，金额应为非负数且最多两位小数。');
+let income=tot.main+tot.sideWage+round(tot.normal*80/100),ded=tot.social+tot.special+tot.other+add+other+gift,base=num(income-6000000-ded),due=num(tax(base)-relief),diff=due-tot.paid;
+let mainOnly=num(tax(num(tot.main-6000000-ded))-relief),increase=due-mainOnly;
+return {...tot,vat,errors,results,byMonth,income,ded,base,due,diff,increase,relief,net:tot.gross-tot.social-due-vat.surcharges}
+}
+const line=(k,v,t='')=>'<div class="line '+t+'"><span>'+k+'</span><b>'+v+'</b></div>';
+const opt=(v,k,on)=>'<option value="'+v+'" '+(on?'selected':'')+'>'+k+'</option>';
+const monthOptions=n=>months.map(m=>opt(m+1,(m+1)+' 月',m+1===+n)).join('');
+const number=(attrs,v='',ph='0.00')=>'<input type="number" inputmode="decimal" min="0" max="999999999" step="0.01" '+attrs+' value="'+esc(v)+'" placeholder="'+ph+'">';
+const current=()=>tab===0?0:si;
+const cols=j=>j.type==='wage'?(more?[0,1,2,3,4,5]:[0,2,3,5]):[0,5];
+function table(j){
+ let show=cols(j),wage=j.type==='wage';
+ return '<div class="scroll"><table><thead><tr><th>月份</th>'+show.map(k=>'<th>'+(k===0?(wage?'税前工资':j.vat.price==='gross'?'含税报价':'未税报价'):labels[k])+'</th>').join('')+(wage?'':'<th>增值税</th><th>附加税费</th><th>不含税收入</th>')+'<th>个税预扣</th><th>到手金额</th></tr></thead><tbody>'+months.map(m=>'<tr><td>'+(m+1)+' 月</td>'+show.map(k=>'<td>'+number('aria-label="'+(m+1)+'月'+labels[k]+'" data-m="'+m+'" data-k="'+k+'"'+(!wage&&k===0&&j.vat.items[m].days.length?' readonly title="请到增值税页编辑按日金额"':''),j.rows[m][k],k===5?'自动':'0.00')+'</td>').join('')+(wage?'':'<td id="taxv'+m+'"></td><td id="fee'+m+'"></td><td id="pretax'+m+'"></td>')+'<td class="out" id="est'+m+'"></td><td class="out" id="net'+m+'"></td></tr>').join('')+'</tbody><tfoot><tr id="totalRow"></tr></tfoot></table></div>'
+}
+function render(){
+ initVat();
+ document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',String(+b.dataset.tab===tab)));
+ let out='';
+ if(tab===4)out=vatPage();else if(tab<2){
+ const j=data.jobs[current()],wage=j.type==='wage';
+ if(tab===0)out='<h2>每月工资与扣除</h2><p>按工资到账月份填写，单位为元。每月金额相同，可用「批量填写」。</p>';
+ else out='<div class="row"><h2>兼职收入</h2><button id="add" class="solid">＋ 添加兼职</button></div><div class="switches">'+data.jobs.map((x,i)=>i?'<button data-si="'+i+'" class="'+(i===si?'on':'')+'">'+esc(nameOf(x,i))+'</button>':'').join('')+'</div><div class="fields"><label>项目或单位名称<input maxlength="32" id="jobname" placeholder="如 直播推广" value="'+esc(j.name)+'"></label><label>收入类型<select id="type">'+Object.entries(types).map(([k,v])=>opt(k,v,j.type===k)).join('')+'</select></label></div><div class="tip">'+help[j.type]+'</div>';
+ if(!wage)out+=vatOptions(j);
+ out+='<div class="bar"><div class="tools">'+(wage?'<label>任职起始月 <select id="start">'+monthOptions(j.start)+'</select></label><button class="link" id="extra">'+(more?'收起更多列':'免税及其他扣除')+'</button>':'<small>按实际收款月填写，单位为元</small>')+'</div><div class="tools">'+(tab?'<button class="link danger" id="del">删除此项</button>':'')+'<button id="batch">批量填写</button></div></div>';
+ out+='<p style="margin:0 0 10px;font-size:12px">实际已扣个税留空时采用预扣测算值，确实未扣请填 0。'+(wage&&!more&&j.rows.some(r=>+r[1]||+r[4])?' 已计入收起的免税及其他扣除。':'')+'</p>'+table(j)+'<div class="note" id="desc"></div>';
+ if(!tab)out+='<div class="row rule"><small>三险一金只填个人承担且允许扣除的部分。</small><button class="solid" data-tab="1">填写兼职收入</button></div>';
+ }else if(tab===2){
+ out='<h2>年度补充扣除与减免</h2><p>只填尚未在每月工资中扣除的全年合计。全年基本减除费用 60,000 元已自动计算。</p><div class="fields slot">'+['补充专项附加扣除','其他依法扣除','准予扣除的公益捐赠','准予减免的税额'].map((s,i)=>'<label>'+s+number('data-e="'+i+'"',data.extras[i])+'</label>').join('')+'</div><div class="tip">子女教育、赡养老人、住房租金等按本人实际可享受的金额填报。同一笔支出请勿在两个单位或月度、年度之间重复填写。</div><div class="rule" id="dedlist"></div>';
+ }else out='<h2>每月到手明细</h2><p>从含税收入中扣除增值税、已填附加税费、个人三险一金及预扣个税。汇算补退税在年度栏单列。</p><div id="monthTable" class="slot"></div>';
+ $('editor').innerHTML=out;update()
+}
+function monthly(c){
+ const rr=(m,b)=>'<tr><td>'+m+'</td>'+b.map(x=>'<td>'+money(x)+'</td>').join('')+'</tr>';
+ return '<div class="scroll"><table><thead><tr><th>月份</th><th>主职税前</th><th>兼职含税</th><th>增值税</th><th>附加税费</th><th>三险一金</th><th>个税</th><th>合计到手</th></tr></thead><tbody>'+c.byMonth.map((b,m)=>rr((m+1)+' 月',b)).join('')+'</tbody><tfoot>'+rr('全年',[c.gross-c.side,c.side+c.vat.annual,c.vat.annual,c.vat.surcharges,c.social,c.paid,c.gross-c.social-c.paid-c.vat.surcharges])+'</tfoot></table></div>'
+}
+function update(){
+ let c=calculate(),d=c.diff,err=c.errors[0],fmt=x=>err?'—':money(x);
+ let bad=document.querySelector('#editor input:invalid');if(bad&&!err)err='请核对标红的金额，最多可填两位小数。';
+ $('alert').hidden=!err&&!legacy;$('alert').textContent=err||legacy;
+ $('print').disabled=!!err;
+ let label=err?'请核对输入':d>0?'预计补税差额':d<0?'预计可退税额':'年度补退税差额';
+ let amount=err?'—':yuan(abs(d));$('kind').textContent=label;$('balance').textContent=amount;$('face').classList.toggle('topay',!err&&d>0);
+ $('why').textContent=err?err:!c.gross?'填写主职或兼职收入即可开始测算。':d>0?'应纳税额高于已预扣额，免办条件见下方。':d<0?'预扣超过年度应纳税额，可在汇算时申请退税。':'年度应纳税额与预扣额相同。';
+ $('miniResult').innerHTML=label+'　<b>'+amount+'</b>';
+ $('ledger').innerHTML=line('工资薪金（扣除免税）',fmt(c.main+c.sideWage))+line('未税劳务 × 80%',fmt(c.income-c.main-c.sideWage))+line('综合所得收入额',fmt(c.income),'total')+line('基本减除费用','60,000.00')+line('专项等其他扣除',fmt(c.ded))+line('应纳税所得额',fmt(c.base),'total')+line('年度应纳个税',fmt(c.due))+line('全年预扣个税',fmt(c.paid))+'<div class="vatsum">'+line('劳务价税合计',fmt(c.normal+c.vat.annual))+line('其中增值税',fmt(c.vat.annual))+line('另扣附加税费（实填）',fmt(c.vat.surcharges))+'</div>'+line('汇算后全年到手',fmt(c.net),'total');
+ let hint='';
+ if(!err&&d>0)hint=d<=40000||c.gross<=12000000?'按已录数据，差额或收入可能符合免办条件。请确认全年收入完整且已依法预缴。':'如全年综合所得收入不超过 12 万元且已依法预缴，可能可免办汇算。';
+ if(!err&&c.vat.uncertain)hint+=' 含税报价接近增值税起征点，请在增值税页按凭证核准。';
+ $('advice').innerHTML=hint?'<p class="tip">'+hint+' <a href="#rules" id="showrules">查看规定</a></p>':'';
+ let [,rate,q]=bracket(c.base);
+ $('math').innerHTML=err?'':line('主职预扣',fmt(c.mainPaid))+line('兼职预扣',fmt(c.paid-c.mainPaid))+line('劳务报酬税前合计',fmt(c.normal))+line('适用税率',rate+'%')+line('速算扣除数',money(q*100))+line('减免税额',fmt(c.relief))+'<p>应纳税所得额 × 税率 − 速算扣除数 − 减免税额，最低为零。减去全年预扣即为差额。</p><p>已填 '+c.manual+' 笔实际已扣税，其余按规则预估。未录入月份视为零。到手金额未考虑其他现金收支或免办影响。</p>';
+ $('gain').innerHTML='<h3>兼职对全年个税的影响</h3>'+line('兼职不含税收入',fmt(c.side))+line('预计增加个税',fmt(c.increase))+line('扣税后增加收入',fmt(c.side-c.increase-c.vat.surcharges))+'<small>假设全年扣除和减免不变，与仅有主职时比较。已减增值税及实填附加，未减兼职社保。</small>';
+ if(tab===4)vatRefresh(c,fmt);else if(tab<2){
+ let j=data.jobs[current()],r=c.results[current()];
+ months.forEach(m=>{let row=r.rows[m],v=c.vat.matrix[current()][m];if(j.type!=='wage'){$('taxv'+m).textContent=fmt(v.vat);$('fee'+m).textContent=fmt(v.fees);$('pretax'+m).textContent=fmt(v.net)}$('est'+m).textContent=fmt(row.est);$('net'+m).textContent=fmt(row.net);$('net'+m).classList.toggle('actual',row.actual);$('est'+m).title=(j.type==='normal'?'本次':'累计')+'预扣应纳税所得额 '+fmt(row.base)+' 元'});
+ $('totalRow').innerHTML='<td>合计</td>'+[...cols(j).map(k=>r.totals[k]),...(j.type==='wage'?[]:['vat','fees','net'].map(key=>c.vat.matrix[current()].reduce((s,v)=>s+v[key],0))),r.totals[6],r.totals[7]].map(x=>'<td>'+fmt(x)+'</td>').join('');
+ $('desc').textContent='实际个税合计含留空时的估算值。'+(j.type==='wage'?'受雇工资不征增值税。':'已拆分的金额请在增值税页按日修改。');
+ }else if(tab===2)$('dedlist').innerHTML=line('月度三险一金',fmt(c.social))+line('月度专项附加扣除',fmt(c.special))+line('月度其他扣除',fmt(c.other))+line('全年补充扣除及捐赠',fmt(c.ded-c.social-c.special-c.other))+line('含基本费用的扣除总额',fmt(c.ded+6000000),'total');
+ else $('monthTable').innerHTML=err?'<p>请先修正输入。</p>':monthly(c);
+ if(!err&&c.vat.assumed)$('gain').innerHTML+='<p class="note">未填日期的按日劳务，暂按每项每月一笔独立交易估算。<button class="link noprint" data-tab="4">核对增值税</button></p>';
+ $('printable').innerHTML='<h2>'+(demo?'示例数据　':'')+'全年收支明细（元）</h2>'+monthly(c)+'<p>仅统计已录入的 2026 年收入。预扣合计优先采用实际已扣税，未填部分采用测算值。汇算差额未自动免除。</p>';
+ $('sample').hidden=!demo;$('example').hidden=!!demo;$('saved').hidden=!!demo;
+}
+function edit(){update();if(!document.querySelector('#editor input:invalid'))save()}
+let confirmAction=null;
+function modal(title,desc,inner,ok,action){
+ $('dlgTitle').textContent=title;$('dlgText').textContent=desc;$('dlgContent').innerHTML=inner;$('ok').textContent=ok;confirmAction=action;$('dlg').showModal()
+}
+$('cancel').onclick=()=>$('dlg').close();
+$('form').onsubmit=e=>{e.preventDefault();if(confirmAction()===false)return;$('dlg').close();render();save()};
+function batch(){
+ const j=data.jobs[current()],ks=j.type==='wage'?[0,2,3,1,4]:[0];
+ modal('批量填写每月金额','选择起止月份，只填需要重复的项目。留空会保留原值，实际已扣税仍按各月单独填写，已按日拆分的报价会跳过。','<div class="fields"><label>开始月份<select id="from">'+monthOptions(j.type==='wage'?j.start:1)+'</select></label><label>结束月份<select id="until">'+monthOptions(12)+'</select></label>'+ks.map(k=>'<label>'+labels[k]+number('id="b'+k+'"','','不修改')+'</label>').join('')+'</div><label class="inline"><input id="overwrite" type="checkbox">允许覆盖已填写的金额</label><p id="batchError" role="alert" style="color:var(--red)"></p>','应用到所选月份',()=>{
+ let lo=+$('from').value,hi=+$('until').value,keys=ks.filter(k=>$('b'+k).value!=='');
+ if(lo>hi||j.type==='wage'&&lo<j.start||!keys.length){$('batchError').textContent='请填写金额并核对起止月份，工资从任职起始月起填写。';return false}
+ let changed=0;for(let m=lo-1;m<hi;m++)for(let k of keys)if(!(k===0&&j.type!=='wage'&&j.vat.items[m].days.length)&&($('overwrite').checked||empty(j.rows[m][k]))){j.rows[m][k]=$('b'+k).value;changed++}
+ if(!changed){$('batchError').textContent='所选位置已经填写，如需替换请勾选允许覆盖。';return false}
+ })
+}
+$('editor').addEventListener('input',e=>{
+ let t=e.target,k=t.dataset;
+ if(k.vm!==undefined)data.jobs[si].vat.items[+k.vm][k.v]=t.value;
+ else if(k.ext!==undefined)data.period[+k.ext].extra=t.value;
+ else if(k.month!==undefined)data.period[+k.month].month=t.checked;
+ else if(t.id==='agent')data.jobs[si].vat.agent=t.checked;
+ else if(k.m!==undefined){data.jobs[current()].rows[+k.m][+k.k]=t.value}
+ else if(k.e!==undefined)data.extras[+k.e]=t.value;
+ else if(t.id==='jobname'){data.jobs[si].name=t.value;document.querySelector('.switches .on').textContent=nameOf(data.jobs[si],si)}
+ else return;
+ edit()
+});
+$('editor').addEventListener('change',e=>{
+ let t=e.target,j=data.jobs[current()];
+ if(t.id==='price'){j.vat.price=t.value;j.vat.migrated=false}
+ else if(t.id==='vrate')j.vat.rate=+t.value;
+ else if(t.id==='type'){
+ if(j.type!=='wage'&&t.value==='wage'&&j.vat.items.some(a=>a.days.length||!empty(a.actual)||!empty(a.fees))){t.value=j.type;modal('切换为兼职工资','工资不征增值税。切换后保留各月金额，清除本项的日期拆分、增值税和附加记录。','','切换并清除',()=>{j.type='wage';j.vat=vatDefaults();more=false});return}
+ if(j.type==='wage'&&t.value!=='wage'&&j.rows.some(r=>r.slice(1,5).some(x=>+x))){
+ let type=t.value;t.value=j.type;
+ modal('切换收入类型','该项的免税收入、三险一金和工资扣除会被移除，税前收入及实际已扣税将保留。','','切换并移除',()=>{j.rows.forEach(r=>r.fill('',1,5));j.type=type;more=false});return
+ }
+ j.type=t.value;more=false
+ }else if(t.id==='start')j.start=+t.value;
+ else return;
+ render();save()
+});
+document.addEventListener('click',e=>{
+ let b=e.target.closest('button,a');if(!b)return;
+ if(b.dataset.day!==undefined){dayDialog(+b.dataset.day);return}
+ if(b.id==='vatRules')$('rules').open=true;
+ if(b.dataset.tab!==undefined){tab=+b.dataset.tab;more=false;render();if(b.closest('nav')===null)window.scrollTo(0,0);return}
+ if(b.dataset.si){si=+b.dataset.si;more=false;render();return}
+ switch(b.id){
+ case 'extra':more=!more;render();break;
+ case 'add':tab=1;si=data.jobs.push(job())-1;more=false;render();save();$('jobname').focus();break;
+ case 'del':modal('删除兼职记录','将移除「'+nameOf(data.jobs[si],si)+'」的全年记录。','','确认删除',()=>{data.jobs.splice(si,1);if(data.jobs.length===1)data.jobs.push(job());si=Math.min(si,data.jobs.length-1);more=false});break;
+ case 'batch':batch();break;
+ case 'showrules':$('rules').open=true;break;
+ case 'print':window.print();break;
+ case 'example':demo={data,tab,si,more,legacy};data=blank();months.forEach(i=>{data.jobs[0].rows[i]=['12000','','1500','2000','','']});data.jobs[1].name='周末项目';data.jobs[1].rows[2][0]='3600';data.jobs[1].rows[5][0]='6000';data.jobs[1].vat.items[5].days=[{day:5,value:'800'},{day:15,value:'5200'}];tab=1;si=1;more=false;legacy='';render();break;
+ case 'exit':({data,tab,si,more,legacy}=demo);demo=null;render();break;
+ case 'reset':modal(demo?'清空示例':'清空本年度数据',demo?'仅清空示例，原来的记录不受影响。':'将删除本页保存的主职、兼职和扣除数据，以及本浏览器中的旧版 2026 年测算记录。此操作无法撤销。','','确认清空',()=>{if(!demo)try{if(+JSON.parse(localStorage.getItem(old)||'{}').year===2026)localStorage.removeItem(old);localStorage.removeItem(key)}catch{}data=blank();legacy='';si=1;tab=0;more=false});break
+ }
+});
+$('stamp').innerHTML=arr(13).map(i=>'<ellipse cx="86" cy="68" rx="65" ry="31" transform="rotate('+(i*14)+' 86 68)"/>').join('');
+document.querySelectorAll('#rules a').forEach(a=>{a.target='_blank';a.rel='noopener noreferrer'});
+load();render();$('saved').textContent=stored?'数据仅保存在当前浏览器，清理浏览器数据后可能丢失。':'当前浏览器无法保存，请在关闭前打印留存。';
+</script></body></html>
